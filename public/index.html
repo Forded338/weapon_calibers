@@ -142,6 +142,7 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+      min-width: 0;
     }
 
     .form-field label {
@@ -212,6 +213,7 @@
       overflow: hidden;
       display: flex;
       flex-direction: column;
+      min-width: 0;
       box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
       transition: transform 0.2s ease, border-color 0.2s ease;
     }
@@ -251,6 +253,7 @@
       flex-grow: 1;
       display: flex;
       flex-direction: column;
+      min-width: 0;
     }
 
     .card-title {
@@ -260,6 +263,7 @@
       margin-bottom: 6px;
       border-left: 4px solid #f59e0b;
       padding-left: 10px;
+      overflow-wrap: anywhere;
     }
 
     .author-tag {
@@ -268,6 +272,7 @@
       margin-bottom: 14px;
       padding-left: 14px;
       font-style: italic;
+      overflow-wrap: anywhere;
     }
 
     .specs {
@@ -282,20 +287,25 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 12px;
       background-color: #252a32;
       padding: 10px 14px;
       border-radius: 8px;
       font-size: 0.98rem;
+      min-width: 0;
     }
 
     .spec-label {
       color: #9ca3af;
+      flex-shrink: 0;
     }
 
     .spec-value {
       font-weight: 700;
       color: #fbbf24;
       font-variant-numeric: tabular-nums;
+      text-align: right;
+      overflow-wrap: anywhere;
     }
   </style>
 </head>
@@ -473,7 +483,7 @@
       weaponsContainer.innerHTML = '';
 
       weapons.forEach((weapon, index) => {
-        const displayNumber = weapon.isDefault ? (index + 1) : 4;
+        const displayNumber = index + 1;
 
         let authorBlock = '';
         if (!weapon.isDefault) {
